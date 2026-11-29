@@ -13,17 +13,19 @@
   // 1) Đăng ký service worker (lưu sẵn giao diện)
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {});
+      navigator.serviceWorker.register('sw.js', { scope: './', updateViaCache: 'none' }).catch(function () {});   // 13.9.9: luôn hỏi sw.js mới
     });
   }
 
   // 1b) Có bản web mới (service worker báo): khách chưa thao tác → tự tải lại; đang dùng → hiện nút "Cập nhật"
   var luocMo = Date.now(), daThaoTac = false;
+  // 13.9.9: tự tải lại tối đa 1 lần / phút / máy (dùng chung mốc với trang) – tránh web nhảy liên tục lúc vừa lên bản
+  function tuTai() { try { var t = +localStorage.getItem('nskv2_tutai') || 0; if (Math.abs(Date.now() - t) < 60000) return false; localStorage.setItem('nskv2_tutai', String(Date.now())); return true; } catch (e) { return false; } }
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (ev) { document.addEventListener(ev, function () { daThaoTac = true; }, { passive: true, capture: true }); });
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('message', function (ev) {
       if (!ev.data || ev.data.loai !== 'ban-moi') return;
-      if (!daThaoTac && Date.now() - luocMo < 8000) { location.reload(); return; }
+      if (!daThaoTac && Date.now() - luocMo < 8000 && tuTai()) { location.reload(); return; }
       if (document.getElementById('banMoi')) return;
       var k = document.createElement('div'); k.id = 'banMoi'; k.setAttribute('role', 'status');
       k.style.cssText = 'position:fixed;z-index:90;left:50%;transform:translateX(-50%);top:10px;background:#0b5394;color:#fff;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:10px;align-items:center;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)';
