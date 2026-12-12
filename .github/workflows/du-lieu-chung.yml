@@ -63,4 +63,10 @@ jobs:
           git add du-lieu anh
           if git diff --cached --quiet; then echo "Không đổi"; exit 0; fi
           git commit -m "Cập nhật dữ liệu chung (tự động)"
-          git push
+          # main có thể vừa có bản mới đẩy lên trong lúc chạy → kéo về, xếp lại rồi đẩy (tối đa 3 lần)
+          for i in 1 2 3; do
+            git push && exit 0
+            git fetch --depth=20 origin main
+            git rebase origin/main || { git rebase --abort; echo "Trùng sửa với bản mới – để lần chạy sau lưu lại"; exit 0; }
+          done
+          exit 1
