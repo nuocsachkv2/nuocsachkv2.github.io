@@ -7,10 +7,10 @@
   Cross-Origin-Opener-Policy: same-origin
   Permissions-Policy: camera=(self), microphone=(), payment=(), usb=(), geolocation=(self)
 /
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+0BODIhSuKrFH1MZ2RvL/EtPQ/whz/+hgjDyaEtdLFM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.trungtamnuocsach.vn wss://api.trungtamnuocsach.vn https://duyet.trungtamnuocsach.vn https://chotso.trungtamnuocsach.vn; media-src 'self' https://trungtamnuocsach.vn; frame-src https://www.youtube-nocookie.com https://drive.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-DBKUuj1J16ztZXCPT1SPFxh72RWZkVtpSCLFzp2iWDk=' 'sha256-d/cTmasPJp6uOz7pUVP2sClSKW3COVM2YgA8/BxktVE=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.trungtamnuocsach.vn wss://api.trungtamnuocsach.vn https://duyet.trungtamnuocsach.vn https://chotso.trungtamnuocsach.vn; media-src 'self' https://trungtamnuocsach.vn; frame-src https://www.youtube-nocookie.com https://drive.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   ! Access-Control-Allow-Origin
 /index.html
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-+0BODIhSuKrFH1MZ2RvL/EtPQ/whz/+hgjDyaEtdLFM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.trungtamnuocsach.vn wss://api.trungtamnuocsach.vn https://duyet.trungtamnuocsach.vn https://chotso.trungtamnuocsach.vn; media-src 'self' https://trungtamnuocsach.vn; frame-src https://www.youtube-nocookie.com https://drive.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-DBKUuj1J16ztZXCPT1SPFxh72RWZkVtpSCLFzp2iWDk=' 'sha256-d/cTmasPJp6uOz7pUVP2sClSKW3COVM2YgA8/BxktVE=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.trungtamnuocsach.vn wss://api.trungtamnuocsach.vn https://duyet.trungtamnuocsach.vn https://chotso.trungtamnuocsach.vn; media-src 'self' https://trungtamnuocsach.vn; frame-src https://www.youtube-nocookie.com https://drive.google.com https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
   ! Access-Control-Allow-Origin
 /noi-bo.*
   Cache-Control: public, max-age=31536000, immutable
@@ -25,3 +25,18 @@
 /tai/nuoc-sach-kv2-may-cu.apk
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment
+
+# D9 (23/12): các trang phụ cũng có CSP
+/bao-tri.html
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.trungtamnuocsach.vn; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/404.html
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/chinh-sach-quyen-rieng-tu.html
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+# (Cloudflare Pages phát các trang này ở đường dẫn không đuôi .html)
+/bao-tri
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://*.trungtamnuocsach.vn; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/404
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/chinh-sach-quyen-rieng-tu
+  Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
